@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a0618"><meta name="robots" content="noindex, nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png"><meta name="description" content="네온 트랙 위의 원터치 3D 지그재그 게임. 탭으로 방향을 바꾸고 최고 기록에 도전하세요."><title>네온 클라임 3D · NEON CLIMB</title>  <script type="module" crossorigin src="./assets/index-BfhK5TLL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CrfjJkY1.css">
+</head>
+<body>
+<main class="layout">
+<aside class="editorial"><a class="wordmark" href="./" aria-label="네온 클라임 홈"><span class="sunmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v28M2 16h28M6 6l20 20M6 26L26 6M4 10l24 12M10 28L22 4"/></svg></span> STUCKPIXEL<span class="wordmark-small">ARCADE / 001</span></a><div class="editorial-title"><div class="eyebrow"><i></i> ONE TOUCH. NO LIMITS.</div><h1>NEON<br><span>CLIMB.</span></h1><p>방향을 바꾸는 순간,<br>새로운 길이 시작된다.</p></div><div class="side-footer"><span>MOONBOUND × NEON</span><strong>달토끼의 네온 질주.</strong><div class="color-swatches"><i></i><i></i><i></i><span>CYAN → MAGENTA → GOLD</span></div></div></aside>
+<section id="game-shell" aria-label="네온 클라임 3D 게임">
+<canvas id="scene" aria-label="입체 네온 트랙. 화면을 터치하거나 스페이스 키로 방향을 전환하세요."></canvas><canvas id="neon-fx" aria-hidden="true"></canvas><div class="vignette"></div><div id="impact"></div>
+<header class="game-top"><div class="small-brand">NEON CLIMB<span>3D</span></div><div class="game-actions"><button id="sound" aria-label="소리 켜기" aria-pressed="false" title="소리 켜기"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6m0-6-5 6"/></svg></button><button id="pause" aria-label="일시정지" title="일시정지"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div></header>
+<div class="scoreboard" id="scoreboard"><span class="eyebrow" id="zone">01 / CYAN FREQUENCY</span><div class="score-number"><strong id="meters">0</strong><span>m</span></div><div class="best">BEST <b id="best">0</b> m</div></div>
+<div class="speed-panel"><span id="speed-label">READY TO CLIMB</span><div class="speed-track"><div id="speed-fill"></div></div><strong id="speed">×1.00</strong></div>
+<div id="start-screen" class="overlay start-screen"><div class="title-lockup"><div class="edition"><span></span> RABBIT RUN / NEON EDITION <span></span></div><h2>네온 <em>클라임</em></h2><p>작은 토끼와 커다란 빛의 공.</p></div><div class="start-bottom"><div class="directions"><span>↖</span><i>터치할 때마다 방향 전환</i><span>↗</span></div><button id="start" class="primary">터치해서 시작 <span>↗</span></button><p>공이 네온 펜스에 닿으면 게임 오버!</p><div class="keyboard-hint"><kbd>SPACE</kbd> 방향 전환</div></div></div>
+<div class="play-hint" id="play-hint"><span id="direction">↖</span> 탭으로 방향 전환 <span>↗</span></div>
+<div id="pause-screen" class="overlay modal hidden"><div class="modal-card"><span class="eyebrow">TAKE A BREATH</span><h2>잠깐 쉬어가기</h2><p>준비되면 네온 트랙으로 돌아오세요.</p><button id="resume" class="primary">이어서 달리기 <span>↗</span></button><button id="pause-restart" class="secondary">처음부터 다시</button></div></div>
+<div id="over-screen" class="overlay modal hidden"><div class="modal-card"><span class="eyebrow">RUN COMPLETE</span><h2>다시, 한 번 더.</h2><p id="failure-reason">공이 네온 펜스에 닿았어요.</p><div class="result-distance"><strong id="result-meters">0</strong><span>m</span></div><span id="record-label">이번 질주</span><div class="result-stats"><div><span>최고 기록</span><b id="result-best">0 m</b></div><div><span>방향 전환</span><b id="result-turns">0 회</b></div><div><span>플레이 시간</span><b id="result-time">0 초</b></div></div><button id="retry" class="primary">다시 도전 <span>↗</span></button><button id="home" class="secondary">시작 화면</button></div></div>
+<footer class="game-bottom"><span id="run-status"><i></i> TAP · TURN · CLIMB</span><span>ENDLESS / 3D</span></footer>
+<div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+</section>
+<aside class="guide"><div class="guide-index">HOW TO CLIMB <span>↗</span></div><div class="guide-item"><b>01</b><h3>전진은 자동.</h3><p>한 번 시작하면<br>계속 앞으로 나아갑니다.</p></div><div class="guide-item"><b>02</b><h3>타이밍은 당신의 몫.</h3><p>탭 한 번으로 좌우 전환.<br>공이 펜스에 닿기 전에 전환하세요.</p></div><div class="guide-record"><span>YOUR PERSONAL BEST</span><strong id="side-best">0 <small>m</small></strong></div><p class="tiny">거리와 함께 빨라지는 속도.<br>시안 너머, 골드까지.</p></aside>
+</main>
+<div class="modal hidden" id="exit-panel" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+ <div class="modal-card"><h2 id="exit-title">게임을 종료할까요?</h2>
+ <p>진행 중인 달리기는 종료되고 최고 기록은 유지돼요.</p>
+ <button class="primary" id="stay">계속하기</button><button class="secondary" id="leave">종료하기</button></div>
+</div>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));</script></body></html>
